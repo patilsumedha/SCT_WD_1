@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>To-Do List App</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: "Poppins", sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #74ebd5, #acb6e5);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+
+    .container {
+      background: white;
+      width: 350px;
+      padding: 25px;
+      border-radius: 15px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+    }
+
+    h2 {
+      text-align: center;
+      color: #333;
+      margin-bottom: 20px;
+    }
+
+    .input-box {
+      display: flex;
+      justify-content: space-between;
+      background: #f1f1f1;
+      border-radius: 25px;
+      padding: 5px 10px;
+      margin-bottom: 15px;
+    }
+
+    .input-box input {
+      border: none;
+      background: transparent;
+      outline: none;
+      padding: 10px;
+      flex: 1;
+      font-size: 16px;
+    }
+
+    .input-box button {
+      border: none;
+      background: #6a11cb;
+      color: white;
+      border-radius: 25px;
+      padding: 10px 20px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .input-box button:hover {
+      background: #2575fc;
+    }
+
+    ul {
+      list-style: none;
+      max-height: 250px;
+      overflow-y: auto;
+    }
+
+    ul li {
+      padding: 10px;
+      background: #f9f9f9;
+      margin-bottom: 8px;
+      border-radius: 5px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      transition: 0.3s;
+    }
+
+    ul li.completed {
+      text-decoration: line-through;
+      color: #777;
+      background: #e0e0e0;
+    }
+
+    ul li span {
+      color: red;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h2>📝 To-Do List</h2>
+    <div class="input-box">
+      <input type="text" id="task-input" placeholder="Add a new task..." />
+      <button onclick="addTask()">Add</button>
+    </div>
+    <ul id="task-list"></ul>
+  </div>
+
+  <script>
+    const inputBox = document.getElementById("task-input");
+    const listContainer = document.getElementById("task-list");
+
+    // Load saved tasks from localStorage
+    function showTasks() {
+      listContainer.innerHTML = localStorage.getItem("tasks") || "";
+    }
+
+    function addTask() {
+      if (inputBox.value === "") {
+        alert("Please enter a task!");
+      } else {
+        let li = document.createElement("li");
+        li.innerHTML = inputBox.value;
+        listContainer.appendChild(li);
+        let span = document.createElement("span");
+        span.innerHTML = "×";
+        li.appendChild(span);
+      }
+      inputBox.value = "";
+      saveData();
+    }
+
+    listContainer.addEventListener("click", function (e) {
+      if (e.target.tagName === "LI") {
+        e.target.classList.toggle("completed");
+        saveData();
+      } else if (e.target.tagName === "SPAN") {
+        e.target.parentElement.remove();
+        saveData();
+      }
+    });
+
+    function saveData() {
+      localStorage.setItem("tasks", listContainer.innerHTML);
+    }
+
+    showTasks();
+  </script>
+</body>
+</html>
